@@ -7,27 +7,27 @@ import os, dotenv, requests
 
 @config_page(template_name= 'cart.html')
 def render_cart():
-    # 
+    # Вказуємо весь список продуктів, за тим беремо продукти з cookie і додаємо вертикальну риску між id продуквів у cookie
     list_products = [] #
     cookies = flask.request.cookies.get(key= 'list_products')
     if cookies:
         list_id_product = cookies.split('|')# list_id_product = ["", '1', '2', '3']
         for id in list_id_product:
-            # 
+            # Реагувати тільки якщо id знаходится у '', та рахуємо кількість усіх продуктів (по id)
             if id != '':
                 count_id = list_id_product.count(id)
-                # 
+                # Отримуємо продукти з db по id 
                 product: Product = Product.query.get(ident= id)
-                # 
+                # Якщо продукта або id нема у продуктах
                 if [product, count_id] not in list_products:
-                    # 
+                    # додаємо їх у список
                     list_products.append([product, count_id]) 
-    # 
+    # Повертаємо список
     return {'list_products': list_products}
 
 def delete_product_to_cart():
     if flask.request.method == 'POST':
-        # 
+        # Створюємо можливість видаляти продукти з cart
         id_product = flask.request.form.get(key= "delete") # 1
         cookies = flask.request.cookies.get(key = "list_products").replace(f"|{id_product}|", '')
         # cookies = "1|1|1|2|2|2".replace("1|", "") = "2|2|2"
