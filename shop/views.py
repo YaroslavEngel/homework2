@@ -43,12 +43,12 @@ def render_shop():
                 message = "Продукт успішно додано"
             else:
                 message = "Продукт з таокю назвою вже існує"
-        elif type == 'filter':
-            type_product_form = flask.request.form['type_product']
-            if type_product_form != 'all':
-                list_products = Product.query.filter_by(type_product = type_product_form)
-            else:
-                list_products = Product.query.all()
+        # elif type == 'filter':
+        #     type_product_form = flask.request.form['type_product']
+        #     if type_product_form != 'all':
+        #         list_products = Product.query.filter_by(type_product = type_product_form)
+        #     else:
+        #         list_products = Product.query.all()
     return {
         'message': message,
         'list_product': list_products,
@@ -89,4 +89,19 @@ def add_product_id_cookies():
     finally:
         return response
 
+def filter():
+    data_type = flask.request.get_data(as_text= True)
+    if data_type != "all":
+        list_filter = []
+        list_products = Product.query.filter_by(type_product = data_type).all()
+        for product in list_products:
+            dict_product = {
+                'product_name': product.product_name
+                # Працюємо тут
+            }
+            list_filter.append(dict_product)
         
+        return {'products': list_filter }
+    else:
+        # Написати віправку всіх продуктів якщо фільтр був "all" 
+        pass
